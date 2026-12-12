@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Admin" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">#2F6FED</item>
+        <item name="colorPrimaryVariant">#1E5BD8</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="android:statusBarColor">#2F6FED</item>
+        <item name="android:windowBackground">#F6F7F9</item>
+    </style>
+</resources>

@@ -1,0 +1,44 @@
+<?php
+$nosession=true;
+$nosecu=true;
+include("./includes/common.php");
+require_once SYSTEM_ROOT.'file_library.php';
+
+$url = '';
+$pwd = null;
+$urlarr=explode('/',isset($_SERVER['PATH_INFO'])?$_SERVER['PATH_INFO']:'');
+if (($length = count($urlarr)) > 1) {
+$url = $urlarr[$length-1];
+}
+$extension=explode('&',$url);
+if (($length = count($extension)) > 1) {
+$pwd = $extension[$length-1];
+$url = $extension[0];
+}
+
+if(strpos($url,".")){
+    $hash=substr($url,0,strpos($url,"."));
+}else{
+    $hash=$url;
+}
+
+$row = $DB->getRow("SELECT * FROM `pre_file` WHERE `hash`=:hash limit 1", [':hash'=>$hash]);
+if (!$row || !libraryCanAccess($row, $_GET['share'] ?? null)) { http_response_code(404); exit('File Not Found'); }
+if(!$row) exit;
+if($row['block']>=1){
+    header("Content-type: ".minetype('gif'));
+    readfile(ROOT.'assets/img/block.gif');
+    exit;
+}
+
+if (!empty($row['pwd']) && $row['pwd'] !== $pwd && (!libraryUid() || libraryUid() !== (int)$row['uid'])) { http_response_code(403); exit('File password required'); }
+if ($stor->exists($row['hash'])) {
+    if(is_view($row['type']) || strtolower($row['type']) === 'pdf')
+    {
+        $DB->exec("UPDATE `pre_file` SET `lasttime`=NOW(),`count`=`count`+1 WHERE `id`='{$row['id']}'");
+
+        file_output($row['hash'], $row['type'], $row['size'], $row['name'], true, isset($_GET['greencheck']));
+    }
+}else{
+    header('HTTP/1.1 404 Not Found');
+}

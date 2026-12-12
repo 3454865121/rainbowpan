@@ -1,0 +1,39 @@
+# 依赖与构建产物
+build/
+.gradle/
+.kotlin/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+
+# 本地配置（含路径和密码）
+local.properties
+config.php
+private-config/email_config.php
+
+# 签名文件
+*.jks
+*.keystore
+*.p12
+
+# 后端运行时
+file/
+releases/
+runtime/
+cache/
+logs/
+*.log
+install.lock
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# 临时文件
+*.swp
+*.tmp
+*~
