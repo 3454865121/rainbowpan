@@ -2,11 +2,11 @@ package cn.ju0.rainbowpan
 
 /** 全局配置。站点地址可在「我的」里修改，持久化在 SharedPreferences。 */
 object Config {
-    const val APP_NAME = "RainbowPan"
-    const val VERSION = "9.0.0"
+    const val APP_NAME = "彩虹云盘"
+    const val VERSION = "10.0.0-native"
 
     /** 默认站点，末尾必须带斜杠 */
-    const val DEFAULT_SITE = "https://your-site.com/"
+    const val DEFAULT_SITE = "https://p.ju0.cn/"
 
     const val UA =
         "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 " +

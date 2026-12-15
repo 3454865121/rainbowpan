@@ -2,7 +2,7 @@
 
 一套可自建的网盘系统，包含 **PHP 后端**、**Android 客户端** 和 **Android 管理端**。
 
-后端基于彩虹外链网盘改造，前端为 Kotlin + Jetpack Compose 原生实现。
+后端基于彩虹外链网盘改造，前端为 Kotlin + AndroidX 原生 View 实现。
 
 ---
 
@@ -15,7 +15,7 @@
 │   ├── includes/      公共代码与第三方 SDK
 │   ├── install/       安装脚本与数据库结构
 │   └── *.php          入口文件
-├── android-app/       Android 客户端（Kotlin + Compose）
+├── android-app/       Android 客户端（Kotlin + AndroidX 原生 View）
 └── android-admin/     Android 管理端（WebView 外壳）
 ```
 
@@ -282,3 +282,16 @@ cd android-admin
 后端衍生于彩虹外链网盘，遵循其原始许可。客户端与管理端代码为本项目新增。
 
 使用前请确认符合你所在地区的法律法规。
+
+
+## Android 客户端架构
+
+当前客户端已迁移为 AndroidX 原生 View 体系，不依赖 Jetpack Compose：
+
+- 原生 `Activity` + `LinearLayout` / `ScrollView` / `FrameLayout`
+- Liquid Glass 风格半透明卡片、胶囊按钮与底部导航
+- `androidx.dynamicanimation` 弹簧缩放反馈
+- Android 15/16 edge-to-edge system bar Insets
+- 原生 `VideoView`、`ImageView` 矩阵缩放、`WebView` 仅用于文本/兼容内容
+
+原生 UI 设计目标是 iOS 26 的 Liquid Glass 视觉语言与 AndroidX 控件行为结合；业务 API、OSS 直传、文件夹、分享、评论等保持不变。
